@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
+import { checkSupabaseConnection } from '@/lib/supabase-wrapper';
 
 export async function GET(request: NextRequest) {
   try {
@@ -7,6 +7,7 @@ export async function GET(request: NextRequest) {
     const city = searchParams.get('city');
     const employeeName = searchParams.get('employeeName');
 
+    const supabase = checkSupabaseConnection();
     let query = supabase
       .from('results')
       .select('*')

@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
+import { checkSupabaseConnection } from '@/lib/supabase-wrapper';
 import { calculateSocialSecurity } from '@/utils/calculator';
 
 export async function POST(request: NextRequest) {
   try {
     const { cityId, recalculate } = await request.json();
+
+    // 获取 Supabase 客户端
+    const supabase = checkSupabaseConnection();
 
     // 获取所有城市数据
     let { data: cities, error: citiesError } = await supabase

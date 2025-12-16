@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
+import { checkSupabaseConnection } from '@/lib/supabase-wrapper';
 import { parseCityExcel } from '@/utils/excel';
 
 export async function POST(request: NextRequest) {
@@ -18,6 +18,9 @@ export async function POST(request: NextRequest) {
 
     // 解析Excel文件
     const cities = await parseCityExcel(buffer);
+
+    // 获取 Supabase 客户端
+    const supabase = checkSupabaseConnection();
 
     // 清空现有数据
     await supabase.from('cities').delete().neq('id', 0);

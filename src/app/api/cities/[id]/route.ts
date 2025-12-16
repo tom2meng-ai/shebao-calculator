@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
+import { checkSupabaseConnection } from '@/lib/supabase-wrapper';
 
 export async function DELETE(
   request: NextRequest,
@@ -7,6 +7,7 @@ export async function DELETE(
 ) {
   try {
     const { id: cityId } = await params;
+    const supabase = checkSupabaseConnection();
 
     // 先检查是否有工资数据关联这个城市
     const { data: salaries, error: salariesError } = await supabase

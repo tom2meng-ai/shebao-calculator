@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
+import { checkSupabaseConnection } from '@/lib/supabase-wrapper';
 import { parseSalaryExcel } from '@/utils/excel';
 
 export async function POST(request: NextRequest) {
@@ -17,6 +17,9 @@ export async function POST(request: NextRequest) {
 
     // 解析Excel文件
     const salaryData = await parseSalaryExcel(buffer);
+
+    // 获取 Supabase 客户端
+    const supabase = checkSupabaseConnection();
 
     // 获取城市映射
     const { data: cities } = await supabase.from('cities').select('id, city_name');

@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
-import { supabase } from '@/lib/supabase';
+import { checkSupabaseConnection } from '@/lib/supabase-wrapper';
 
 export async function GET() {
   try {
+    const supabase = checkSupabaseConnection();
     const { data, error } = await supabase
       .from('cities')
       .select('*')
