@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Excel files
+*.xlsx
+*.xls
+*.csv
+
+# Sample data
+sample-data/

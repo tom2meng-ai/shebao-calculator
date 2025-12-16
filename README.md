@@ -1,36 +1,156 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 社保缴纳计算器
 
-## Getting Started
+一个基于 Next.js 和 Supabase 的社保缴纳计算器 Web 应用，支持根据不同城市的社保标准，计算公司和员工应缴纳的社保费用。
 
-First, run the development server:
+## 功能特性
+
+- 📊 **数据管理**：支持上传城市标准和员工工资数据（Excel/CSV格式）
+- 🧮 **自动计算**：根据预设规则自动计算社保缴纳费用
+- 📋 **结果展示**：清晰展示计算结果，支持筛选和搜索
+- 📤 **数据导出**：支持将结果导出为 Excel 或 CSV 格式
+- 🎨 **优雅界面**：采用苹果风格设计，简洁美观
+
+## 技术栈
+
+- **前端框架**：Next.js 15 (App Router)
+- **UI/样式**：Tailwind CSS
+- **数据库/后端**：Supabase
+- **文件处理**：xlsx, file-saver
+- **日期处理**：date-fns
+
+## 项目结构
+
+```
+shebao-calculator/
+├── src/
+│   ├── app/                 # Next.js App Router
+│   │   ├── api/            # API 路由
+│   │   ├── upload/         # 上传页面
+│   │   ├── results/        # 结果页面
+│   │   └── page.tsx        # 主页
+│   ├── components/         # React 组件
+│   ├── lib/               # 工具库
+│   ├── types/             # TypeScript 类型定义
+│   └── utils/             # 工具函数
+├── supabase/              # Supabase 配置
+└── public/                # 静态资源
+```
+
+## 快速开始
+
+### 1. 环境准备
+
+- Node.js 18+
+- npm 或 yarn
+
+### 2. 安装依赖
+
+```bash
+npm install
+```
+
+### 3. 配置 Supabase
+
+1. 在 [Supabase](https://supabase.com) 创建新项目
+2. 复制 `.env.local.example` 为 `.env.local`
+3. 填入 Supabase 配置：
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+### 4. 创建数据表
+
+在 Supabase SQL Editor 中运行 `supabase/schema.sql` 中的 SQL 语句，创建所需的数据表。
+
+### 5. 启动开发服务器
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+打开 [http://localhost:3000](http://localhost:3000) 查看应用。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 使用说明
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 1. 上传城市标准数据
 
-## Learn More
+- 点击"数据上传"页面
+- 下载城市标准模板文件
+- 填写城市名称、年份、基数上下限、公司和个人缴纳比例
+- 上传填写好的文件
 
-To learn more about Next.js, take a look at the following resources:
+### 2. 上传员工工资数据
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- 在同一页面下载工资数据模板
+- 填写员工工号、姓名、月份、工资金额、城市名称
+- 上传填写好的文件
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 3. 执行计算
 
-## Deploy on Vercel
+- 选择要计算的城市（可选，默认计算所有城市）
+- 点击"开始计算"按钮
+- 系统将自动计算并存储结果
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 4. 查看结果
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 进入"结果查询"页面
+- 可以按城市筛选或搜索员工姓名
+- 查看详细的计算结果
+- 支持导出为 Excel 或 CSV 格式
+
+## 数据格式说明
+
+### 城市标准数据格式
+
+| 字段 | 说明 | 示例 |
+|------|------|------|
+| 城市名称 | 城市名称 | 上海 |
+| 年份 | 适用年份 | 2024 |
+| 基数下限 | 社保缴费基数下限 | 7310 |
+| 基数上限 | 社保缴费基数上限 | 36549 |
+| 公司缴纳比例 | 公司总缴纳比例（所有险种相加） | 0.24 |
+| 个人缴纳比例 | 个人总缴纳比例（所有险种相加） | 0.105 |
+
+### 员工工资数据格式
+
+| 字段 | 说明 | 示例 |
+|------|------|------|
+| 员工工号 | 员工唯一标识 | E001 |
+| 员工姓名 | 员工姓名 | 张三 |
+| 月份 | 工资月份（YYYYMM格式） | 202401 |
+| 工资金额 | 当月工资金额 | 8000 |
+| 城市名称 | 所属城市（需与城市标准表匹配） | 上海 |
+
+## 计算规则
+
+1. 计算每位员工的年度月平均工资
+2. 将平均工资与基数上下限比较：
+   - 低于下限：使用下限作为缴费基数
+   - 高于上限：使用上限作为缴费基数
+   - 在区间内：使用平均工资作为缴费基数
+3. 计算公司和个人应缴纳金额：
+   - 公司缴纳 = 缴费基数 × 公司缴纳比例
+   - 个人缴纳 = 缴费基数 × 个人缴纳比例
+
+## 部署
+
+### Vercel 部署
+
+1. 将代码推送到 GitHub
+2. 在 Vercel 中导入项目
+3. 配置环境变量
+4. 自动部署
+
+### 其他平台
+
+请参考 Next.js 官方文档进行部署配置。
+
+## 贡献
+
+欢迎提交 Issue 和 Pull Request！
+
+## 许可证
+
+MIT License
