@@ -43,7 +43,7 @@ export default function ResultsPage() {
       setResults(resultsData);
 
       // 提取城市名称列表
-      const cityNames = [...new Set(resultsData.map((r: Result) => r.city_name))];
+      const cityNames = [...new Set(resultsData.map((r: Result) => r.city_name))] as string[];
       setCities(cityNames);
     } catch (error) {
       console.error('获取数据失败:', error);

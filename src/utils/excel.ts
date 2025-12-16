@@ -5,7 +5,7 @@ export async function parseCityExcel(file: File | Buffer): Promise<CityUploadDat
   try {
     let data: Uint8Array;
 
-    if (file instanceof Buffer) {
+    if (Buffer.isBuffer(file)) {
       // 服务器端：直接使用 Buffer
       data = new Uint8Array(file);
     } else {
@@ -49,7 +49,7 @@ export async function parseSalaryExcel(file: File | Buffer): Promise<SalaryUploa
   try {
     let data: Uint8Array;
 
-    if (file instanceof Buffer) {
+    if (Buffer.isBuffer(file)) {
       // 服务器端：直接使用 Buffer
       data = new Uint8Array(file);
     } else {

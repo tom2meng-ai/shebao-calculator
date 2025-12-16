@@ -16,8 +16,8 @@ export async function POST(request: NextRequest) {
     }
 
     // 如果指定了城市，则过滤
-    if (cityId) {
-      cities = cities?.filter(city => city.id === cityId);
+    if (cityId && cities) {
+      cities = cities.filter(city => city.id === cityId);
     }
 
     // 获取所有工资数据
@@ -30,8 +30,8 @@ export async function POST(request: NextRequest) {
     }
 
     // 如果指定了城市，则过滤工资数据
-    if (cityId) {
-      salaries = salaries?.filter(salary => salary.city_id === cityId);
+    if (cityId && salaries) {
+      salaries = salaries.filter(salary => salary.city_id === cityId);
     }
 
     if (!cities || !salaries || cities.length === 0 || salaries.length === 0) {
@@ -39,7 +39,13 @@ export async function POST(request: NextRequest) {
     }
 
     // 计算社保
-    const results = calculateSocialSecurity(salaries, cities);
+    const calculatedResults = calculateSocialSecurity(salaries, cities);
+
+    // 添加时间戳
+    const results = calculatedResults.map(r => ({
+      ...r,
+      calculation_time: new Date().toISOString()
+    }));
 
     // 如果是重新计算，先清空该城市的所有结果
     if (recalculate) {

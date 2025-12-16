@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 import { parseCityExcel } from '@/utils/excel';
-import FormData from 'form-data';
-import formidable from 'formidable';
 
 export async function POST(request: NextRequest) {
   try {

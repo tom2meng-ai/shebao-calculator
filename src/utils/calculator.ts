@@ -4,7 +4,7 @@ interface SalaryWithCity extends Salary {
   city: City;
 }
 
-export function calculateSocialSecurity(salaries: Salary[], cities: City[]): Result[] {
+export function calculateSocialSecurity(salaries: Salary[], cities: City[]): Omit<Result, 'id' | 'calculation_time'>[] {
   // 创建一个Map来快速查找城市信息
   const cityMap = new Map<number, City>();
   cities.forEach(city => {
@@ -32,7 +32,7 @@ export function calculateSocialSecurity(salaries: Salary[], cities: City[]): Res
   });
 
   // 计算每个员工的平均工资和社保费用
-  const results: Result[] = [];
+  const results: Omit<Result, 'id' | 'calculation_time'>[] = [];
 
   employeeGroups.forEach((groupSalaries, key) => {
     const [employeeName, cityName] = key.split('-');
@@ -63,8 +63,7 @@ export function calculateSocialSecurity(salaries: Salary[], cities: City[]): Res
       avg_salary: Math.round(avgSalary * 100) / 100, // 保留2位小数
       contribution_base: Math.round(contributionBase * 100) / 100,
       company_fee: Math.round(companyFee * 100) / 100,
-      personal_fee: Math.round(personalFee * 100) / 100,
-      calculation_time: new Date().toISOString()
+      personal_fee: Math.round(personalFee * 100) / 100
     });
   });
 
